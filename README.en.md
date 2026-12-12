@@ -1,4 +1,4 @@
-# Deep Hold'em AI: HUNL Poker AI Research Source Code
+# Deep Hold'em AI: HUNL Poker AI Research Source Code|Poker AI
 
 > A research codebase for heads-up no-limit Texas Hold'em (HUNL), covering CFR subgame solving, ReBeL-style recursive solving, counterfactual value learning, self-play, supervised strategy learning and C++ Monte Carlo components.
 
