@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deep Hold&#x27;em AI 技术架构与 C++ / Python 模块划分 | Deep Hold’em AI</title><meta name="description" content="Deep Hold’em AI 德州 AI 技术文档，涵盖 HUNL、CFR、反事实价值、自我对弈和离线研究。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-ai-architecture.html"><link rel="alternate" hreflang="zh-CN" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-ai-architecture.html"><link rel="alternate" hreflang="en" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-ai-architecture.html"><link rel="alternate" hreflang="zh-Hant" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/zh-tw/poker-ai-architecture.html"><link rel="alternate" hreflang="x-default" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-ai-architecture.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Deep Hold’em AI"><meta property="og:title" content="Deep Hold&#x27;em AI 技术架构与 C++ / Python 模块划分 | Deep Hold’em AI"><meta property="og:description" content="Deep Hold’em AI 德州 AI 技术文档，涵盖 HUNL、CFR、反事实价值、自我对弈和离线研究。"><meta property="og:url" content="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-ai-architecture.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Deep Hold&#x27;em AI 技术架构与 C++ / Python 模块划分 | Deep Hold’em AI"><meta name="twitter:description" content="Deep Hold’em AI 德州 AI 技术文档，涵盖 HUNL、CFR、反事实价值、自我对弈和离线研究。"><link rel="stylesheet" href="style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="index.html">Deep Hold’em AI</a><nav class="nav"><a href="index.html">技术文档</a><a href="https://github.com/deeptexas-ai/deep-holdem-ai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">技术文档</a> / Deep Hold&#x27;em AI 技术架构与 C++ / Python 模块划分 | Deep Hold’em AI</div><article class="paper"><nav class="switch" aria-label="Language"><a href="poker-ai-architecture.html" aria-current="page">简体中文</a><a href="en/poker-ai-architecture.html">English</a><a href="zh-tw/poker-ai-architecture.html">繁體中文</a></nav><h1 id="deep-holdem-ai-技术架构与-c--python-模块划分">Deep Hold'em AI
+技术架构与 C++ / Python 模块划分</h1>
+<p>源码审阅中，经常需要判断一个错误到底出在游戏规则、求解器、神经网络，还是原生扩展。将模块和数据接口分开看，比从根目录逐个打开脚本更有效。</p>
+<p>Deep Hold'em AI
+的项目公开目录可以按责任边界理解。下表是阅读地图，详细的实际调用链须以代码为准：</p>
+<table>
+<thead>
+<tr class="header">
+<th>目录</th>
+<th>主要职责</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/game">game/</a></td>
+<td>游戏模型、树和子博弈计算</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/cfv">cfv/</a></td>
+<td>价值学习及训练流程</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/rela">rela/</a></td>
+<td>回放缓冲和数据循环</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/supervised_strategy">supervised_strategy/</a></td>
+<td>策略标签与监督学习</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/robot/rebel">robot/rebel/</a></td>
+<td>ReBeL 风格研究接口</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/csrc">csrc/</a></td>
+<td>原生模拟计算和绑定组件</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/conf">conf/</a></td>
+<td>游戏及实验参数</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/tests">tests/</a></td>
+<td>回归测试入口</td>
+</tr>
+</tbody>
+</table>
+<h2 id="接口最需要关注的地方">接口最需要关注的地方</h2>
+<p>规则层传递给算法层的，不仅是一个状态对象，还包括对对象含义的共同约定：牌序、玩家编号、合法动作顺序、筹码或收益的尺度。如果网络输入或模拟器绑定用了另一套约定，即使程序没有类型错误，得到的数值也可能完全不可解释。</p>
+<p>相反，原生扩展与 Python
+的边界主要涉及数据类型、接口签名、内存布局和二进制兼容性。更新编译器或
+Python
+版本后，旧的扩展文件未必仍适用。先确认实际加载的模块路径，再分析计算结果。</p>
+<h2 id="维护建议">维护建议</h2>
+<p>修改参数以前保留原值；改动共享编码时增添对称性或边界测试；新增实验时把配置、源码版本与结果分开保存。训练输出不宜混入核心源码目录，可按实验单独管理。</p>
+<p>项目还包含历史脚本和辅助组件，目录存在并不能证明某条完整运行链已经验证。审阅时沿调用关系区分仍在使用的入口、实验脚本和历史代码，不要只凭目录名称作出交付判断。</p>
+<p>相关：<a href="texas-holdem-source-code.html">游戏引擎</a> · <a
+href="poker-cfr-algorithm.html">CFR 求解</a> · <a
+href="poker-ai-build-guide.html">本地复现说明</a></p>
+<nav class="prev" aria-label="Related documents"><a href="heads-up-poker-ai.html">← HUNL 单挑德州扑克 AI：两人无限注游戏模型</a><a href="poker-ai-build-guide.html">德州 AI 源码本地构建与离线实验检查 →</a></nav></article><footer>Deep Hold’em AI · HUNL offline research · <a href="https://github.com/deeptexas-ai/deep-holdem-ai">Source repository</a></footer></main></body></html>

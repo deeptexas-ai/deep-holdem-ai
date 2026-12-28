@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poker AI Benchmarking: Metrics, Opponents and Reproducible Claims</title><meta name="description" content="Use the Deep Hold’em AI benchmark protocol to report poker AI results with comparable rules, opponents, sample sizes, uncertainty and hardware details."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-gto-research.html"><link rel="alternate" hreflang="zh-CN" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-gto-research.html"><link rel="alternate" hreflang="en" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-gto-research.html"><link rel="alternate" hreflang="zh-Hant" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/zh-tw/poker-gto-research.html"><link rel="alternate" hreflang="x-default" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-gto-research.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Deep Hold’em AI"><meta property="og:title" content="Poker AI Benchmarking: Metrics, Opponents and Reproducible Claims"><meta property="og:description" content="Use the Deep Hold’em AI benchmark protocol to report poker AI results with comparable rules, opponents, sample sizes, uncertainty and hardware details."><meta property="og:url" content="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-gto-research.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Poker AI Benchmarking: Metrics, Opponents and Reproducible Claims"><meta name="twitter:description" content="Use the Deep Hold’em AI benchmark protocol to report poker AI results with comparable rules, opponents, sample sizes, uncertainty and hardware details."><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="index.html">Deep Hold’em AI</a><nav class="nav"><a href="index.html">Research notes</a><a href="https://github.com/deeptexas-ai/deep-holdem-ai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">Research notes</a> / Poker AI Benchmarking: Metrics, Opponents and Reproducible Claims</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../poker-gto-research.html">简体中文</a><a href="poker-gto-research.html" aria-current="page">English</a><a href="../zh-tw/poker-gto-research.html">繁體中文</a></nav><h1 id="poker-ai-evaluation-ev-best-response-and-exploitability">Poker
+AI Evaluation: EV, Best Response and Exploitability</h1>
+<p>A poker strategy result needs a defined game and a defined
+measurement. Expected value, best-response value and exploitability
+answer different questions. They are not interchangeable with a training
+loss or with a raw win percentage.</p>
+<h2 id="define-the-experiment-first">Define the experiment first</h2>
+<p>For each comparison, record the HUNL rules, stack depth, action
+abstraction, opponent policy, sample procedure and payoff units. If you
+change the legal raise sizes or truncate a search tree, you have changed
+the problem being evaluated. Keep the configuration and source commit
+with the result.</p>
+<p>The public project README lists EV, best-response and exploitability
+utilities as research metrics. Check the relevant implementation and
+tests before interpreting a number. Confirm whether exploitability is
+summed or averaged across players, how it is normalized, and which
+policy is held fixed.</p>
+<h2 id="separate-estimates-from-conclusions">Separate estimates from
+conclusions</h2>
+<p>A lower loss can mean that a network fits its training target better;
+it does not by itself show that a policy is closer to equilibrium.
+Likewise, a higher win rate against one bot does not establish low
+exploitability. Use the same opponents and evaluation protocol across
+checkpoints, and report uncertainty where sampling is involved.</p>
+<p>This article describes evaluation concepts, not a reproduced
+performance result for the repository. Keep logs, model hashes, seeds
+and limitations alongside any published figure.</p>
+<p>Related: <a href="poker-cfr-algorithm.html">CFR strategy</a> · <a
+href="poker-monte-carlo.html">Monte Carlo estimates</a> · <a
+href="poker-self-play.html">Self-play records</a></p>
+<nav class="prev" aria-label="Related documents"><a href="poker-cfr-algorithm.html">← CFR Poker Algorithm: Regret Updates and Strategy Averaging</a><a href="poker-monte-carlo.html">Poker Monte Carlo Evaluation: Equity, Sampling and Runtime →</a></nav></article><footer>Deep Hold’em AI · HUNL offline research · <a href="https://github.com/deeptexas-ai/deep-holdem-ai">Source repository</a></footer></main></body></html>

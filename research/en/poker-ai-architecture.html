@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deep Hold’em AI CFR Poker AI Architecture: Solver, Learning and Services</title><meta name="description" content="A code-oriented map of the repository’s game, CFR, learning, IPC, Protobuf, Redis and room-logic components."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-ai-architecture.html"><link rel="alternate" hreflang="zh-CN" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-ai-architecture.html"><link rel="alternate" hreflang="en" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-ai-architecture.html"><link rel="alternate" hreflang="zh-Hant" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/zh-tw/poker-ai-architecture.html"><link rel="alternate" hreflang="x-default" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-ai-architecture.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Deep Hold’em AI"><meta property="og:title" content="Deep Hold’em AI CFR Poker AI Architecture: Solver, Learning and Services"><meta property="og:description" content="A code-oriented map of the repository’s game, CFR, learning, IPC, Protobuf, Redis and room-logic components."><meta property="og:url" content="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-ai-architecture.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Deep Hold’em AI CFR Poker AI Architecture: Solver, Learning and Services"><meta name="twitter:description" content="A code-oriented map of the repository’s game, CFR, learning, IPC, Protobuf, Redis and room-logic components."><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="index.html">Deep Hold’em AI</a><nav class="nav"><a href="index.html">Research notes</a><a href="https://github.com/deeptexas-ai/deep-holdem-ai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">Research notes</a> / Deep Hold’em AI CFR Poker AI Architecture: Solver, Learning and Services</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../poker-ai-architecture.html">简体中文</a><a href="poker-ai-architecture.html" aria-current="page">English</a><a href="../zh-tw/poker-ai-architecture.html">繁體中文</a></nav><h1 id="deep-holdem-ai-architecture-game-solving-and-learning">Deep
+Hold'em AI Architecture: Game, Solving and Learning</h1>
+<p>The repository separates several concerns that are easy to blur
+together when reading a poker AI project. The game model defines legal
+states and terminal rewards; the solver updates strategies over that
+model; learning components estimate values or policies; simulation
+utilities support calculation and evaluation.</p>
+<h2 id="follow-the-module-boundaries">Follow the module boundaries</h2>
+<p>The README points to <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/game">game/</a>
+for HUNL states and CFR/recursive solving, <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/cfv">cfv/</a>
+for counterfactual values, <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/rela">rela/</a>
+for training infrastructure and <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/supervised_strategy">supervised_strategy/</a>
+for supervised policy learning. The project also identifies <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/robot/rebel">robot/rebel/</a>,
+<a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/robot/gto_mc">robot/gto_mc/</a>
+and <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/csrc">csrc/</a>
+as research and native-computation areas.</p>
+<h2 id="trace-interfaces-not-just-folders">Trace interfaces, not just
+folders</h2>
+<p>When changing card encoding, player order or payoff scale, check
+every consumer of that representation. Python and C++ boundaries add
+their own concerns: data types, binding compatibility, build flags and
+loaded-library paths. Configuration files and scripts should be reviewed
+alongside the module they launch.</p>
+<p>The presence of a training or deployment script is not proof that the
+entire stack has been validated on a new machine. Start with tests and a
+small offline run, then record the environment and exact commit.</p>
+<p>Related: <a href="poker-cfr-algorithm.html">CFR implementation</a> · <a
+href="poker-reinforcement-learning.html">Training and value networks</a> ·
+<a href="poker-ai-build-guide.html">Local build checklist</a></p>
+<nav class="prev" aria-label="Related documents"><a href="heads-up-poker-ai.html">← Heads-Up No-Limit Poker AI: Modeling the Game Before the Policy</a><a href="poker-ai-build-guide.html">Poker AI Reproducibility: Build, Train and Evaluation Checklist →</a></nav></article><footer>Deep Hold’em AI · HUNL offline research · <a href="https://github.com/deeptexas-ai/deep-holdem-ai">Source repository</a></footer></main></body></html>
