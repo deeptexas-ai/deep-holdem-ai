@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReBeL 风格德州扑克 AI：公共状态、信念与价值估计 | Deep Hold’em AI</title>
+<meta name="description" content="介绍 ReBeL 风格求解中的公共状态、手牌信念与反事实价值网络，说明截断子博弈的近似边界。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/rebel-poker-ai.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ReBeL 风格德州扑克 AI：公共状态、信念与价值估计 | Deep Hold’em AI">
+<meta property="og:description" content="介绍 ReBeL 风格求解中的公共状态、手牌信念与反事实价值网络，说明截断子博弈的近似边界。">
+<meta property="og:url" content="https://deeptexas-ai.github.io/deep-holdem-ai/research/rebel-poker-ai.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Deep Hold'em AI">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ReBeL 风格德州扑克 AI：公共状态、信念与价值估计 | Deep Hold’em AI">
+<meta name="twitter:description" content="介绍 ReBeL 风格求解中的公共状态、手牌信念与反事实价值网络，说明截断子博弈的近似边界。">
+<link rel="stylesheet" href="research.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="../">Deep Hold'em AI</a>
+<nav class="nav" aria-label="项目导航"><a href="../">项目首页</a><a href="index.html">技术文档</a><a href="https://github.com/deeptexas-ai/deep-holdem-ai">GitHub 源码</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<div class="crumb"><a href="../">项目首页</a> / <a href="index.html">技术文档</a> / ReBeL Poker AI</div>
+<article class="paper">
+<p class="kicker">ReBeL Poker AI</p>
+<h1 id="rebel-风格德州扑克-ai公共状态信念与价值估计">ReBeL 风格德州扑克
+AI：公共状态、信念与价值估计</h1>
+<p>在不完全信息博弈里，同一张公共牌面不能唯一确定局面。两次到达同一牌面时，前面的动作历史可能完全不同，未公开的手牌分布也会因此改变。如果把所有未观察到的牌一律视为等概率，就丢失了历史携带的信息。</p>
+<p>ReBeL（Recursive Belief-based
+Learning）把信念状态、局部搜索和学习联系起来。Deep Hold'em AI
+的项目说明将自己的相关模块称为 ReBeL
+风格递归求解；这是一种技术路线描述，并不表示它与原始论文的实现、训练规模或基准结果完全一致。</p>
+<h2 id="公共信息与私有信息">公共信息与私有信息</h2>
+<p>公共状态记录各参与者共同观察到的信息，例如公共牌和动作历史。私有信息则包括各自可见的底牌。在公共状态之上研究双方对可能手牌的信念，可以使后续子问题与前面的历史保持联系。</p>
+<p>树被截断时，叶节点不一定已经进入终局。此时，价值网络所估计的量不是简单的摊牌胜率，而是与当前博弈及信念条件相关的续局价值。叶值预测有误差，误差会传递到子问题的求解结果中。</p>
+<h2 id="公开源码相关位置">公开源码相关位置</h2>
+<ul>
+<li><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/blob/main/game/recursive_solving.py">game/recursive_solving.py</a>：递归求解逻辑。</li>
+<li><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/robot/rebel">robot/rebel/</a>：项目所列的
+ReBeL 风格研究接口。</li>
+<li><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/cfv">cfv/</a>：反事实价值学习模块。</li>
+<li><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/conf">conf/</a>：实验配置及相关路径。</li>
+</ul>
+<p>适宜先检查公共状态和信念输入的表示，再阅读网络调用。需要核对的不仅是张量形状，也包括手牌索引、玩家顺序及价值尺度；它们在接口两端必须语义一致。</p>
+<h2 id="实验记录中要交代的限制">实验记录中要交代的限制</h2>
+<p>如果实验采用截断搜索，报告中应区分真实终局价值与模型估计叶值。如果更换网络或动作抽象，应保留原实验配置，以免新的结果无法复查。</p>
+<p>这部分内容面向离线算法研究，不涉及外部牌桌接入或实时决策。原始理论可参阅
+Brown 等人的 <em>Combining Deep Reinforcement Learning and Search for
+Imperfect-Information Games</em>（NeurIPS 2020）。</p>
+<p>相关：<a href="poker-cfr-algorithm.html">CFR</a> · <a
+href="poker-reinforcement-learning.html">价值网络与强化学习</a> · <a
+href="poker-self-play.html">自博弈数据</a></p>
+<nav class="prevnext" aria-label="相邻文档"><a href="poker-cfr-algorithm.html">上一篇：德州 CFR 算法与平均策略</a><a href="poker-gto-research.html">下一篇：德州 GTO、EV 和可利用度</a></nav>
+</article>
+<footer>Deep Hold'em AI · HUNL 离线研究资料 · <a href="https://github.com/deeptexas-ai/deep-holdem-ai">查看仓库</a></footer>
+</main>
+</body>
+</html>

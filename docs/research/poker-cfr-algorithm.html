@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>德州 CFR 算法：反事实遗憾与平均策略 | Deep Hold’em AI</title>
+<meta name="description" content="理解反事实遗憾、信息集、平均策略和子博弈求解接口，沿公开 CFR 源码进行算法审阅。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-cfr-algorithm.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="德州 CFR 算法：反事实遗憾与平均策略 | Deep Hold’em AI">
+<meta property="og:description" content="理解反事实遗憾、信息集、平均策略和子博弈求解接口，沿公开 CFR 源码进行算法审阅。">
+<meta property="og:url" content="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-cfr-algorithm.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Deep Hold'em AI">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="德州 CFR 算法：反事实遗憾与平均策略 | Deep Hold’em AI">
+<meta name="twitter:description" content="理解反事实遗憾、信息集、平均策略和子博弈求解接口，沿公开 CFR 源码进行算法审阅。">
+<link rel="stylesheet" href="research.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="../">Deep Hold'em AI</a>
+<nav class="nav" aria-label="项目导航"><a href="../">项目首页</a><a href="index.html">技术文档</a><a href="https://github.com/deeptexas-ai/deep-holdem-ai">GitHub 源码</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<div class="crumb"><a href="../">项目首页</a> / <a href="index.html">技术文档</a> / Poker CFR Algorithm</div>
+<article class="paper">
+<p class="kicker">Poker CFR Algorithm</p>
+<h1 id="德州-cfr-算法反事实遗憾与平均策略">德州 CFR
+算法：反事实遗憾与平均策略</h1>
+<p>Counterfactual Regret
+Minimization（CFR，反事实遗憾最小化）是研究不完全信息博弈的经典方法。德州扑克中的私牌不可见，求解时不能把对手的实际私牌当成每个参与者都知道的输入。CFR
+围绕信息集组织决策，而不是直接对某一条已知双方底牌的完整路径做最优化。</p>
+<h2 id="反事实遗憾为什么有用">反事实遗憾为什么有用</h2>
+<p>在一个信息集里，可以比较某个动作的反事实价值与当前策略的价值。差值表示这次迭代对该动作的遗憾贡献。这里的“反事实”涉及对手与机会节点的到达权重，并不是简单统计某次行动赚了多少筹码。</p>
+<p>迭代不断累积相应的遗憾信息并更新策略。在满足相关假设的两人零和有限博弈模型中，CFR
+的平均策略具有重要的均衡收敛性质。有限迭代、动作抽象、截断树与近似叶价值都会影响实际误差。</p>
+<h2 id="源码里先看这些概念">源码里先看这些概念</h2>
+<p><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/blob/main/game/subgame_solving.py">game/subgame_solving.py</a>
+中可找到以下接口或类名：</p>
+<table>
+<thead>
+<tr class="header">
+<th>标识符</th>
+<th>阅读目的</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ISubgameSolver</code></td>
+<td>理解求解器抽象接口</td>
+</tr>
+<tr class="even">
+<td><code>SubgameSolvingParams</code></td>
+<td>核对迭代、深度和更新相关配置</td>
+</tr>
+<tr class="odd">
+<td><code>TreeStrategyStats</code></td>
+<td>区分节点值、到达概率和统计</td>
+</tr>
+<tr class="even">
+<td><code>PartialTreeTraverser</code></td>
+<td>理解树遍历与状态计算之间的关系</td>
+</tr>
+</tbody>
+</table>
+<p>代码中的
+<code>get_strategy</code>、<code>get_sampling_strategy</code> 和
+<code>get_belief_propogation_strategy</code>
+是不同接口。名称相近，不表示返回的策略在所有调用场景里都能互换。尤其要注意策略的归一化范围以及被遮蔽的非法动作。</p>
+<h2 id="阅读调试时的三个检查">阅读、调试时的三个检查</h2>
+<p>首先，以一个有限的小博弈测试策略概率是否合规；其次，检查终局价值和玩家视角是否一致；最后，在固定配置下记录多个迭代点的评估结果，而不是只观察某次迭代的输出。</p>
+<p>遗憾是否为正、训练损失是否下降，与完整模型中的可利用度并非同一个指标。比较
+CFR 变体时，应注明采用的更新规则、树规模、迭代预算和评估口径。</p>
+<p>关于 CFR 的原始研究可参阅 Zinkevich 等人的论文 <em>Regret
+Minimization in Games with Incomplete Information</em>（NeurIPS
+2007）。项目中的递归近似问题见 <a href="rebel-poker-ai.html">ReBeL
+风格求解</a>，评估说明见 <a href="poker-gto-research.html">GTO
+与可利用度</a>。</p>
+<nav class="prevnext" aria-label="相邻文档"><a href="texas-holdem-source-code.html">上一篇：德州扑克源码的组成与范围</a><a href="rebel-poker-ai.html">下一篇：ReBeL 风格递归求解</a></nav>
+</article>
+<footer>Deep Hold'em AI · HUNL 离线研究资料 · <a href="https://github.com/deeptexas-ai/deep-holdem-ai">查看仓库</a></footer>
+</main>
+</body>
+</html>

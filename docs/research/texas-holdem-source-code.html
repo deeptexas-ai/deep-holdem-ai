@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>德州扑克源码的组成：游戏引擎、求解器和训练层 | Deep Hold’em AI</title>
+<meta name="description" content="区分德州游戏引擎、CFR 策略求解层及训练模块，了解研究型源码与完整游戏平台的不同。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/texas-holdem-source-code.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="德州扑克源码的组成：游戏引擎、求解器和训练层 | Deep Hold’em AI">
+<meta property="og:description" content="区分德州游戏引擎、CFR 策略求解层及训练模块，了解研究型源码与完整游戏平台的不同。">
+<meta property="og:url" content="https://deeptexas-ai.github.io/deep-holdem-ai/research/texas-holdem-source-code.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Deep Hold'em AI">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="德州扑克源码的组成：游戏引擎、求解器和训练层 | Deep Hold’em AI">
+<meta name="twitter:description" content="区分德州游戏引擎、CFR 策略求解层及训练模块，了解研究型源码与完整游戏平台的不同。">
+<link rel="stylesheet" href="research.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="../">Deep Hold'em AI</a>
+<nav class="nav" aria-label="项目导航"><a href="../">项目首页</a><a href="index.html">技术文档</a><a href="https://github.com/deeptexas-ai/deep-holdem-ai">GitHub 源码</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<div class="crumb"><a href="../">项目首页</a> / <a href="index.html">技术文档</a> / Texas Hold’em Source Code</div>
+<article class="paper">
+<p class="kicker">Texas Hold’em Source Code</p>
+<h1
+id="德州扑克源码的组成游戏引擎求解器和训练层">德州扑克源码的组成：游戏引擎、求解器和训练层</h1>
+<p>德州扑克源码这一名称覆盖的范围很广。有些项目提供客户端与多人服务器，有些只实现牌型和规则，还有一些是博弈论研究代码。Deep
+Hold'em AI
+属于第三种，同时包含规则模型和若干训练、模拟组件。阅读源码时，不妨先把它拆成三个问题：游戏怎么走、结果怎么评价、策略怎么学习。</p>
+<h2 id="第一层德州规则与状态树">第一层：德州规则与状态树</h2>
+<p>规则模块应能区分翻牌前、翻牌、转牌和河牌，处理行动方、当前下注和终局。游戏树是这些状态及其转移的表达。对求解器而言，最危险的不是缺少某个高级参数，而是规则层允许了本不合法的动作、重复使用牌或错误结算筹码。</p>
+<p>重点位置：<a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/game/texas_holdem">game/texas_holdem/</a>、<a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/game">game/</a>。</p>
+<h2 id="第二层策略求解及统计">第二层：策略求解及统计</h2>
+<p>规则层告诉程序有哪些可能状态，求解器研究这些状态里的行为分布。公开源码中
+<a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/blob/main/game/subgame_solving.py">game/subgame_solving.py</a>
+包含子博弈求解接口和参数对象。求解问题与游戏界面没有依赖关系，可以在不接入任何外部牌局的情况下进行本地研究。</p>
+<p>评估时需要区分平均策略、当前策略、到达概率及期望收益；这些量即使都采用浮点数组表示，含义也不同。</p>
+<h2 id="第三层训练与模拟">第三层：训练与模拟</h2>
+<p>反事实价值学习、自博弈和监督策略网络属于学习层；原生蒙特卡洛组件属于模拟及计算工具。可从
+<a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/cfv">cfv/</a>、<a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/rela">rela/</a>、<a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/csrc">csrc/</a>
+和 <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/supervised_strategy">supervised_strategy/</a>
+核对。</p>
+<h2 id="不应混为一谈的能力">不应混为一谈的能力</h2>
+<table>
+<thead>
+<tr class="header">
+<th>需求</th>
+<th>本项目的公开定位</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HUNL 规则与策略研究</td>
+<td>有对应研究模块</td>
+</tr>
+<tr class="even">
+<td>CFR、价值网络、自博弈</td>
+<td>有对应算法与学习模块</td>
+</tr>
+<tr class="odd">
+<td>大厅、俱乐部、联盟、运营后台</td>
+<td>不属于已证实的项目范围</td>
+</tr>
+<tr class="even">
+<td>多人赛事、资金结算</td>
+<td>需独立的规则和系统设计</td>
+</tr>
+<tr class="odd">
+<td>模型效果或完整安装包</td>
+<td>需要实测与交付清单确认</td>
+</tr>
+</tbody>
+</table>
+<p>如果需要对源码做二次研究，建议在规则层、算法层之间保持清晰接口。修改状态编码时同步检查测试、价值输入与训练样本，不要只改呈现层。</p>
+<p>下一篇：<a href="poker-ai-architecture.html">德州 AI
+模块架构</a>；安装前先阅读<a
+href="poker-ai-build-guide.html">环境检查</a>。</p>
+<nav class="prevnext" aria-label="相邻文档"><a href="poker-ai-source-code.html">上一篇：德州 AI 源码审阅与选择</a><a href="poker-cfr-algorithm.html">下一篇：德州 CFR 算法与平均策略</a></nav>
+</article>
+<footer>Deep Hold'em AI · HUNL 离线研究资料 · <a href="https://github.com/deeptexas-ai/deep-holdem-ai">查看仓库</a></footer>
+</main>
+</body>
+</html>

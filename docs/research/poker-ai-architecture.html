@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Hold&#x27;em AI 技术架构与 C++ / Python 模块划分 | Deep Hold’em AI</title>
+<meta name="description" content="梳理 Deep Hold’em AI 的规则、求解、价值学习、回放及 C++ 原生组件，说明模块接口的维护重点。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-ai-architecture.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Deep Hold&#x27;em AI 技术架构与 C++ / Python 模块划分 | Deep Hold’em AI">
+<meta property="og:description" content="梳理 Deep Hold’em AI 的规则、求解、价值学习、回放及 C++ 原生组件，说明模块接口的维护重点。">
+<meta property="og:url" content="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-ai-architecture.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Deep Hold'em AI">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Deep Hold&#x27;em AI 技术架构与 C++ / Python 模块划分 | Deep Hold’em AI">
+<meta name="twitter:description" content="梳理 Deep Hold’em AI 的规则、求解、价值学习、回放及 C++ 原生组件，说明模块接口的维护重点。">
+<link rel="stylesheet" href="research.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="../">Deep Hold'em AI</a>
+<nav class="nav" aria-label="项目导航"><a href="../">项目首页</a><a href="index.html">技术文档</a><a href="https://github.com/deeptexas-ai/deep-holdem-ai">GitHub 源码</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<div class="crumb"><a href="../">项目首页</a> / <a href="index.html">技术文档</a> / Poker AI Architecture</div>
+<article class="paper">
+<p class="kicker">Poker AI Architecture</p>
+<h1 id="deep-holdem-ai-技术架构与-c--python-模块划分">Deep Hold'em AI
+技术架构与 C++ / Python 模块划分</h1>
+<p>源码审阅中，经常需要判断一个错误到底出在游戏规则、求解器、神经网络，还是原生扩展。将模块和数据接口分开看，比从根目录逐个打开脚本更有效。</p>
+<p>Deep Hold'em AI
+的项目公开目录可以按责任边界理解。下表是阅读地图，详细的实际调用链须以代码为准：</p>
+<table>
+<thead>
+<tr class="header">
+<th>目录</th>
+<th>主要职责</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/game">game/</a></td>
+<td>游戏模型、树和子博弈计算</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/cfv">cfv/</a></td>
+<td>价值学习及训练流程</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/rela">rela/</a></td>
+<td>回放缓冲和数据循环</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/supervised_strategy">supervised_strategy/</a></td>
+<td>策略标签与监督学习</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/robot/rebel">robot/rebel/</a></td>
+<td>ReBeL 风格研究接口</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/csrc">csrc/</a></td>
+<td>原生模拟计算和绑定组件</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/conf">conf/</a></td>
+<td>游戏及实验参数</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/tests">tests/</a></td>
+<td>回归测试入口</td>
+</tr>
+</tbody>
+</table>
+<h2 id="接口最需要关注的地方">接口最需要关注的地方</h2>
+<p>规则层传递给算法层的，不仅是一个状态对象，还包括对对象含义的共同约定：牌序、玩家编号、合法动作顺序、筹码或收益的尺度。如果网络输入或模拟器绑定用了另一套约定，即使程序没有类型错误，得到的数值也可能完全不可解释。</p>
+<p>相反，原生扩展与 Python
+的边界主要涉及数据类型、接口签名、内存布局和二进制兼容性。更新编译器或
+Python
+版本后，旧的扩展文件未必仍适用。先确认实际加载的模块路径，再分析计算结果。</p>
+<h2 id="维护建议">维护建议</h2>
+<p>修改参数以前保留原值；改动共享编码时增添对称性或边界测试；新增实验时把配置、源码版本与结果分开保存。训练输出不宜混入核心源码目录，可按实验单独管理。</p>
+<p>项目还包含历史脚本和辅助组件，目录存在并不能证明某条完整运行链已经验证。审阅时沿调用关系区分仍在使用的入口、实验脚本和历史代码，不要只凭目录名称作出交付判断。</p>
+<p>相关：<a href="texas-holdem-source-code.html">游戏引擎</a> · <a
+href="poker-cfr-algorithm.html">CFR 求解</a> · <a
+href="poker-ai-build-guide.html">本地复现说明</a></p>
+<nav class="prevnext" aria-label="相邻文档"><a href="poker-monte-carlo.html">上一篇：德州蒙特卡洛与 Equity 模拟</a><a href="poker-ai-build-guide.html">下一篇：德州 AI 源码构建与本地复现</a></nav>
+</article>
+<footer>Deep Hold'em AI · HUNL 离线研究资料 · <a href="https://github.com/deeptexas-ai/deep-holdem-ai">查看仓库</a></footer>
+</main>
+</body>
+</html>

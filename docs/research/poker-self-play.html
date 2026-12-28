@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>德州 AI 自博弈训练：样本、经验回放与实验记录 | Deep Hold’em AI</title>
+<meta name="description" content="了解自博弈生成、经验回放、模型同步与验证数据的关系，建立可追溯的离线训练记录。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-self-play.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="德州 AI 自博弈训练：样本、经验回放与实验记录 | Deep Hold’em AI">
+<meta property="og:description" content="了解自博弈生成、经验回放、模型同步与验证数据的关系，建立可追溯的离线训练记录。">
+<meta property="og:url" content="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-self-play.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Deep Hold'em AI">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="德州 AI 自博弈训练：样本、经验回放与实验记录 | Deep Hold’em AI">
+<meta name="twitter:description" content="了解自博弈生成、经验回放、模型同步与验证数据的关系，建立可追溯的离线训练记录。">
+<link rel="stylesheet" href="research.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="../">Deep Hold'em AI</a>
+<nav class="nav" aria-label="项目导航"><a href="../">项目首页</a><a href="index.html">技术文档</a><a href="https://github.com/deeptexas-ai/deep-holdem-ai">GitHub 源码</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<div class="crumb"><a href="../">项目首页</a> / <a href="index.html">技术文档</a> / Poker Self-Play</div>
+<article class="paper">
+<p class="kicker">Poker Self-Play</p>
+<h1 id="德州-ai-自博弈训练样本经验回放与实验记录">德州 AI
+自博弈训练：样本、经验回放与实验记录</h1>
+<p>自博弈（Self-play）让研究系统在自己的模拟环境中产生经验，而不是依赖第三方平台的牌局数据。它的难点不仅在模型本身，还在于不同阶段产生的样本能否被训练端正确理解和追踪。</p>
+<h2 id="先理清数据流">先理清数据流</h2>
+<p>在本项目公开介绍中，相关模块包括多进程样本生成、回放缓冲、网络训练、模型同步及验证流程。概念上的数据关系可以写成：</p>
+<pre class="text"><code>本地 HUNL 环境
+    → 研究求解与样本生成
+    → 经验回放 / 训练集合
+    → 价值或策略模型
+    → 固定条件下的离线验证</code></pre>
+<p>这张简图表达的是模块之间的数据关系，并非可直接执行的命令，也不代表所有实验配置都启用了相同的步骤。</p>
+<p>推荐阅读 <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/blob/main/cfv/selfplay.py">cfv/selfplay.py</a>
+及 <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/rela">rela/</a>。训练配置应从实际使用的
+<a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/conf">conf/</a>
+文件追溯。</p>
+<h2 id="并行执行容易忽略的问题">并行执行容易忽略的问题</h2>
+<p>并行工作进程可能使用不同时间点加载的网络。如果生成的数据不带模型版本，后续出现验证波动时，很难判断是训练新模型造成的，还是样本本身发生了变化。回放中的旧数据和新数据是否可比较，也取决于游戏配置及编码格式是否一致。</p>
+<p>另一个问题是按样本随机划分验证集时，近乎重复的局面可能同时存在于两个集合。必要时按生成批次或实验版本分组，至少在报告里注明划分依据。</p>
+<h2 id="一份最小实验记录应该包含">一份最小实验记录应该包含</h2>
+<ul>
+<li>源码提交版本与完整配置；</li>
+<li>模型文件或其可识别版本，数据生成的来源；</li>
+<li>样本数量、训练和验证划分原则；</li>
+<li>时间、硬件条件与异常日志；</li>
+<li>评估量的定义和对应检查点。</li>
+</ul>
+<p>训练数量、耗时和收敛结果必须来自具体实验记录，不宜从历史截图推断。</p>
+<p>如果准备进行自己的离线复现实验，先用小规模任务核对读写格式和基础测试。即使训练端能够正常消耗样本，也应独立检查样本的语义，而不是只以无异常退出作为验收标准。</p>
+<p>继续阅读：<a
+href="poker-reinforcement-learning.html">价值与策略模型</a> · <a
+href="poker-ai-build-guide.html">环境与测试清单</a>。</p>
+<nav class="prevnext" aria-label="相邻文档"><a href="poker-reinforcement-learning.html">上一篇：德州强化学习与价值网络</a><a href="poker-monte-carlo.html">下一篇：德州蒙特卡洛与 Equity 模拟</a></nav>
+</article>
+<footer>Deep Hold'em AI · HUNL 离线研究资料 · <a href="https://github.com/deeptexas-ai/deep-holdem-ai">查看仓库</a></footer>
+</main>
+</body>
+</html>
