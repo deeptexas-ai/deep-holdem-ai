@@ -88,7 +88,7 @@ tests/                规则和算法测试
 - Telegram：[xuzongbin001](https://t.me/xuzongbin001)
 - Email：[masterai918@gmail.com](mailto:masterai918@gmail.com)
 - GitHub：[deeptexas-ai/deep-holdem-ai](https://github.com/deeptexas-ai/deep-holdem-ai)
-
+ [德州 AI 技术文档](https://deeptexas-ai.github.io/deep-holdem-ai/research/)
 ## 关键词
 
 德州 AI 源码、德州扑克 AI、HUNL、CFR 算法、ReBeL、递归求解、自博弈、反事实价值、扑克机器人、博弈论、Texas Hold'em AI source code、poker AI research。
