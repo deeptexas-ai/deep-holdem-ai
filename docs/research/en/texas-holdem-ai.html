@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Texas Hold’em AI Source Code: A Researcher’s Guide</title><meta name="description" content="Explore the Deep Hold’em AI HUNL poker AI repository by following its game model, CFR engine, counterfactual-value modules and offline evaluation workflow."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/texas-holdem-ai.html"><link rel="alternate" hreflang="zh-CN" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/texas-holdem-ai.html"><link rel="alternate" hreflang="en" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/texas-holdem-ai.html"><link rel="alternate" hreflang="zh-Hant" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/zh-tw/texas-holdem-ai.html"><link rel="alternate" hreflang="x-default" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/texas-holdem-ai.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Deep Hold’em AI"><meta property="og:title" content="Texas Hold’em AI Source Code: A Researcher’s Guide"><meta property="og:description" content="Explore the Deep Hold’em AI HUNL poker AI repository by following its game model, CFR engine, counterfactual-value modules and offline evaluation workflow."><meta property="og:url" content="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/texas-holdem-ai.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Texas Hold’em AI Source Code: A Researcher’s Guide"><meta name="twitter:description" content="Explore the Deep Hold’em AI HUNL poker AI repository by following its game model, CFR engine, counterfactual-value modules and offline evaluation workflow."><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="index.html">Deep Hold’em AI</a><nav class="nav"><a href="index.html">Research notes</a><a href="https://github.com/deeptexas-ai/deep-holdem-ai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">Research notes</a> / Texas Hold’em AI Source Code: A Researcher’s Guide</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../texas-holdem-ai.html">简体中文</a><a href="texas-holdem-ai.html" aria-current="page">English</a><a href="../zh-tw/texas-holdem-ai.html">繁體中文</a></nav><h1 id="texas-holdem-ai-research-how-to-read-deep-holdem-ai">Texas
+Hold’em AI Research: How to Read Deep Hold’em AI</h1>
+<p>Deep Hold’em AI is a research codebase for heads-up no-limit Texas
+Hold’em. The public project description covers game states, CFR subgame
+solving, recursive solving, counterfactual-value learning, self-play,
+supervised strategies and native Monte Carlo components. These are
+research modules; the repository name alone does not establish a
+complete player-facing poker service.</p>
+<p>Begin with the <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/game">game
+module</a>, then follow <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/blob/main/game/subgame_solving.py">CFR
+subgame solving</a> and <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/blob/main/game/recursive_solving.py">recursive
+solving</a>. The learning workflow is distributed across <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/cfv">cfv/</a>,
+<a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/rela">rela/</a>
+and <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/supervised_strategy">supervised_strategy/</a>.</p>
+<p>When reading a result, record the game variant, stack depth, action
+abstraction, opponent, sample count and metric. A win percentage alone
+may obscure pot-size variance. The repository includes <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/benchmark">benchmark
+tools</a> and <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/tests">tests</a>;
+trace the actual evaluation path and keep raw logs. Treat
+project-reported figures as results to verify under a documented
+setup.</p>
+<p>Related: <a href="poker-cfr-algorithm.html">CFR algorithm</a> · <a
+href="texas-holdem-source-code.html">HUNL model</a> · <a
+href="poker-gto-research.html">EV and exploitability</a></p>
+<nav class="prev" aria-label="Related documents"><a href="rebel-poker-ai.html">← Recursive Poker Solving: Public State, Beliefs and Local Search</a><a href="texas-holdem-source-code.html">HUNL Poker Engine: Rules, State and Action Abstraction →</a></nav></article><footer>Deep Hold’em AI · HUNL offline research · <a href="https://github.com/deeptexas-ai/deep-holdem-ai">Source repository</a></footer></main></body></html>

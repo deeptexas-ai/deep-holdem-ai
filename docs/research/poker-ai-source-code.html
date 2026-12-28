@@ -1,34 +1,4 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>德州 AI 源码怎么选：公开代码、模型与可复现实验 | Deep Hold’em AI</title>
-<meta name="description" content="审阅德州扑克 AI 的公开源码、模型权重、依赖、许可证及实验复现条件，明确源码交付边界。">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-ai-source-code.html">
-<meta property="og:type" content="article">
-<meta property="og:title" content="德州 AI 源码怎么选：公开代码、模型与可复现实验 | Deep Hold’em AI">
-<meta property="og:description" content="审阅德州扑克 AI 的公开源码、模型权重、依赖、许可证及实验复现条件，明确源码交付边界。">
-<meta property="og:url" content="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-ai-source-code.html">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:site_name" content="Deep Hold'em AI">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="德州 AI 源码怎么选：公开代码、模型与可复现实验 | Deep Hold’em AI">
-<meta name="twitter:description" content="审阅德州扑克 AI 的公开源码、模型权重、依赖、许可证及实验复现条件，明确源码交付边界。">
-<link rel="stylesheet" href="research.css">
-</head>
-<body>
-<a class="skip" href="#main">跳至正文</a>
-<header class="top"><div class="top-inner">
-<a class="brand" href="../">Deep Hold'em AI</a>
-<nav class="nav" aria-label="项目导航"><a href="../">项目首页</a><a href="index.html">技术文档</a><a href="https://github.com/deeptexas-ai/deep-holdem-ai">GitHub 源码</a></nav>
-</div></header>
-<main class="wrap" id="main">
-<div class="crumb"><a href="../">项目首页</a> / <a href="index.html">技术文档</a> / Poker AI Source Code</div>
-<article class="paper">
-<p class="kicker">Poker AI Source Code</p>
-<h1 id="德州-ai-源码怎么选公开代码模型与可复现实验">德州 AI
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>德州 AI 源码怎么选：公开代码、模型与可复现实验 | Deep Hold’em AI</title><meta name="description" content="Deep Hold’em AI 德州 AI 技术文档，涵盖 HUNL、CFR、反事实价值、自我对弈和离线研究。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-ai-source-code.html"><link rel="alternate" hreflang="zh-CN" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-ai-source-code.html"><link rel="alternate" hreflang="en" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-ai-source-code.html"><link rel="alternate" hreflang="zh-Hant" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/zh-tw/poker-ai-source-code.html"><link rel="alternate" hreflang="x-default" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-ai-source-code.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Deep Hold’em AI"><meta property="og:title" content="德州 AI 源码怎么选：公开代码、模型与可复现实验 | Deep Hold’em AI"><meta property="og:description" content="Deep Hold’em AI 德州 AI 技术文档，涵盖 HUNL、CFR、反事实价值、自我对弈和离线研究。"><meta property="og:url" content="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-ai-source-code.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="德州 AI 源码怎么选：公开代码、模型与可复现实验 | Deep Hold’em AI"><meta name="twitter:description" content="Deep Hold’em AI 德州 AI 技术文档，涵盖 HUNL、CFR、反事实价值、自我对弈和离线研究。"><link rel="stylesheet" href="style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="index.html">Deep Hold’em AI</a><nav class="nav"><a href="index.html">技术文档</a><a href="https://github.com/deeptexas-ai/deep-holdem-ai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">技术文档</a> / 德州 AI 源码怎么选：公开代码、模型与可复现实验 | Deep Hold’em AI</div><article class="paper"><nav class="switch" aria-label="Language"><a href="poker-ai-source-code.html" aria-current="page">简体中文</a><a href="en/poker-ai-source-code.html">English</a><a href="zh-tw/poker-ai-source-code.html">繁體中文</a></nav><h1 id="德州-ai-源码怎么选公开代码模型与可复现实验">德州 AI
 源码怎么选：公开代码、模型与可复现实验</h1>
 <p>下载一份 Poker AI Source Code
 后，最容易出现的误解是把“源码可见”和“训练环境完整”当成一回事。研究型仓库通常包括算法实现、实验脚本及部分辅助模块，但模型权重、原生扩展依赖、历史数据和运行环境需要单独核对。判断一份德州
@@ -98,9 +68,4 @@ README 标题推定交付内容。</p>
 href="texas-holdem-source-code.html">源码目录与能力范围</a> · <a
 href="poker-ai-build-guide.html">本地环境检查</a> · <a
 href="poker-gto-research.html">GTO 评估口径</a></p>
-<nav class="prevnext" aria-label="相邻文档"><a href="texas-holdem-ai.html">上一篇：德州扑克 AI 与离线策略研究</a><a href="texas-holdem-source-code.html">下一篇：德州扑克源码的组成与范围</a></nav>
-</article>
-<footer>Deep Hold'em AI · HUNL 离线研究资料 · <a href="https://github.com/deeptexas-ai/deep-holdem-ai">查看仓库</a></footer>
-</main>
-</body>
-</html>
+<nav class="prev" aria-label="Related documents"><a href="poker-ai-build-guide.html">← 德州 AI 源码本地构建与离线实验检查</a><a href="poker-cfr-algorithm.html">德州 CFR 算法：反事实遗憾与平均策略 →</a></nav></article><footer>Deep Hold’em AI · HUNL offline research · <a href="https://github.com/deeptexas-ai/deep-holdem-ai">Source repository</a></footer></main></body></html>

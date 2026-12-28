@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poker AI Self-Play: Data Generation, Replay and Model Tracking</title><meta name="description" content="A practical guide to keeping self-play poker training data, checkpoints and evaluation runs traceable."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-self-play.html"><link rel="alternate" hreflang="zh-CN" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-self-play.html"><link rel="alternate" hreflang="en" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-self-play.html"><link rel="alternate" hreflang="zh-Hant" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/zh-tw/poker-self-play.html"><link rel="alternate" hreflang="x-default" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-self-play.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Deep Hold’em AI"><meta property="og:title" content="Poker AI Self-Play: Data Generation, Replay and Model Tracking"><meta property="og:description" content="A practical guide to keeping self-play poker training data, checkpoints and evaluation runs traceable."><meta property="og:url" content="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-self-play.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Poker AI Self-Play: Data Generation, Replay and Model Tracking"><meta name="twitter:description" content="A practical guide to keeping self-play poker training data, checkpoints and evaluation runs traceable."><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="index.html">Deep Hold’em AI</a><nav class="nav"><a href="index.html">Research notes</a><a href="https://github.com/deeptexas-ai/deep-holdem-ai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">Research notes</a> / Poker AI Self-Play: Data Generation, Replay and Model Tracking</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../poker-self-play.html">简体中文</a><a href="poker-self-play.html" aria-current="page">English</a><a href="../zh-tw/poker-self-play.html">繁體中文</a></nav><h1 id="poker-ai-self-play-data-replay-and-experiment-tracking">Poker AI
+Self-Play: Data, Replay and Experiment Tracking</h1>
+<p>Self-play generates experience inside a controlled simulation. To
+keep the training run interpretable, track the rules, data-generation
+policy, model version and replay configuration. A process can finish
+without errors and still produce mislabeled or incompatible samples.</p>
+<p>Relevant modules are listed under <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/cfv">cfv/</a>,
+<a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/rela">rela/</a>
+and <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/robot">robot/</a>.
+Check the entry point and configuration for each run. Save the commit,
+sample-generation settings, model hashes, seeds, replay policy and
+validation split.</p>
+<p>Highly similar states can leak across a random training and
+validation split. Where useful, split by generation batch or experiment
+version and explain the choice. Freeze the evaluated policy before the
+final offline comparison and keep opponents and seat rotation fixed.</p>
+<p>The <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/blob/main/DEPLOYMENT-CHECKLIST.md">deployment
+checklist</a> covers safe offline workflow boundaries; it does not
+replace experiment tracking.</p>
+<p>Related: <a href="poker-reinforcement-learning.html">Value and policy
+models</a> · <a href="poker-gto-research.html">Evaluation concepts</a></p>
+<nav class="prev" aria-label="Related documents"><a href="poker-reinforcement-learning.html">← Poker AI Reinforcement Learning: Counterfactual Values and Policy Training</a><a href="rebel-poker-ai.html">Recursive Poker Solving: Public State, Beliefs and Local Search →</a></nav></article><footer>Deep Hold’em AI · HUNL offline research · <a href="https://github.com/deeptexas-ai/deep-holdem-ai">Source repository</a></footer></main></body></html>

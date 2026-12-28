@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>撲克蒙地卡羅評估：勝率份額、抽樣與執行時間</title><meta name="description" content="檢查蒙地卡羅撲克估計的抽樣前提，清楚交代牌組限制、不確定性和執行條件。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/zh-tw/poker-monte-carlo.html"><link rel="alternate" hreflang="zh-CN" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-monte-carlo.html"><link rel="alternate" hreflang="en" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-monte-carlo.html"><link rel="alternate" hreflang="zh-Hant" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/zh-tw/poker-monte-carlo.html"><link rel="alternate" hreflang="x-default" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-monte-carlo.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Deep Hold’em AI"><meta property="og:title" content="撲克蒙地卡羅評估：勝率份額、抽樣與執行時間"><meta property="og:description" content="檢查蒙地卡羅撲克估計的抽樣前提，清楚交代牌組限制、不確定性和執行條件。"><meta property="og:url" content="https://deeptexas-ai.github.io/deep-holdem-ai/research/zh-tw/poker-monte-carlo.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="撲克蒙地卡羅評估：勝率份額、抽樣與執行時間"><meta name="twitter:description" content="檢查蒙地卡羅撲克估計的抽樣前提，清楚交代牌組限制、不確定性和執行條件。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="index.html">Deep Hold’em AI</a><nav class="nav"><a href="index.html">研究文件</a><a href="https://github.com/deeptexas-ai/deep-holdem-ai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文件</a> / 撲克蒙地卡羅評估：勝率份額、抽樣與執行時間</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../poker-monte-carlo.html">简体中文</a><a href="../en/poker-monte-carlo.html">English</a><a href="poker-monte-carlo.html" aria-current="page">繁體中文</a></nav><h1
+id="撲克蒙地卡羅equity牌組限制與抽樣誤差">撲克蒙地卡羅：Equity、牌組限制與抽樣誤差</h1>
+<p>蒙地卡羅方法透過抽取合法結果，估計機率或期望值。撲克中已知的底牌和公共牌必須從牌組排除，也要說明未知手牌採用的範圍假設。</p>
+<p>常見攤牌 equity 定義是勝局計 1、平手計 0.5、敗局計
+0，再對樣本取平均。這是在指定範圍模型下估計底池份額，不包含後續下注，也不能單獨代表策略或均衡結果。</p>
+<p>Deep Hold’em AI 將 C++ 蒙地卡羅元件列在 <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/csrc">csrc/</a>，相關工具可見
+<a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/robot/gto_mc">robot/gto_mc/</a>。比較
+C++ 與 Python 路徑前，核對牌
+ID、平手處理、收益單位、種子和抽樣數。大型計時前先驗證一個可完整枚舉的小案例。</p>
+<p>在相同假設下，增加樣本會降低隨機不確定性，但不能修正偏差的手牌範圍或不一致的遊戲模型。執行時間報告應列出編譯器、硬體、執行緒數、輸入大小與建置參數。</p>
+<p>延伸閱讀：<a href="texas-holdem-source-code.html">HUNL 規則</a> · <a
+href="poker-gto-research.html">EV 與可利用度</a></p>
+<nav class="prev" aria-label="Related documents"><a href="poker-gto-research.html">← 撲克 AI 基準評估：指標、對手與可重現結果</a><a href="poker-reinforcement-learning.html">撲克 AI 強化學習：反事實價值與策略訓練 →</a></nav></article><footer>Deep Hold’em AI · HUNL offline research · <a href="https://github.com/deeptexas-ai/deep-holdem-ai">Source repository</a></footer></main></body></html>

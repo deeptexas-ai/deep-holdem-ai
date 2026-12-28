@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poker Monte Carlo Evaluation: Equity, Sampling and Runtime</title><meta name="description" content="Review sampling assumptions and report Monte Carlo poker estimates with clear card constraints, uncertainty and runtime conditions."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-monte-carlo.html"><link rel="alternate" hreflang="zh-CN" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-monte-carlo.html"><link rel="alternate" hreflang="en" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-monte-carlo.html"><link rel="alternate" hreflang="zh-Hant" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/zh-tw/poker-monte-carlo.html"><link rel="alternate" hreflang="x-default" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-monte-carlo.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Deep Hold’em AI"><meta property="og:title" content="Poker Monte Carlo Evaluation: Equity, Sampling and Runtime"><meta property="og:description" content="Review sampling assumptions and report Monte Carlo poker estimates with clear card constraints, uncertainty and runtime conditions."><meta property="og:url" content="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-monte-carlo.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Poker Monte Carlo Evaluation: Equity, Sampling and Runtime"><meta name="twitter:description" content="Review sampling assumptions and report Monte Carlo poker estimates with clear card constraints, uncertainty and runtime conditions."><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="index.html">Deep Hold’em AI</a><nav class="nav"><a href="index.html">Research notes</a><a href="https://github.com/deeptexas-ai/deep-holdem-ai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">Research notes</a> / Poker Monte Carlo Evaluation: Equity, Sampling and Runtime</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../poker-monte-carlo.html">简体中文</a><a href="poker-monte-carlo.html" aria-current="page">English</a><a href="../zh-tw/poker-monte-carlo.html">繁體中文</a></nav><h1
+id="poker-monte-carlo-equity-card-constraints-and-sampling-error">Poker
+Monte Carlo: Equity, Card Constraints and Sampling Error</h1>
+<p>Monte Carlo methods estimate probabilities or expected values by
+sampling legal outcomes. In poker, known private and public cards must
+be removed from the deck, and the assumptions used for unknown hands
+must be stated.</p>
+<p>A common showdown-equity convention assigns 1 to a win, 0.5 to a tie
+and 0 to a loss, then averages over samples. This estimates pot share
+under the selected range model. It does not include future betting
+decisions and is not, by itself, a strategy or equilibrium result.</p>
+<p>Deep Hold’em AI lists a C++ Monte Carlo component under <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/csrc">csrc/</a>
+and related tools under <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/robot/gto_mc">robot/gto_mc/</a>.
+Before comparing C++ and Python paths, check card IDs, tie handling,
+payoff units, seed behavior and sample count. Validate a small
+enumerable case before timing a larger run.</p>
+<p>More samples reduce random uncertainty under the same assumptions,
+but cannot correct a biased range or inconsistent game model. Runtime
+reports should include compiler, hardware, thread count, input size and
+build flags.</p>
+<p>Related: <a href="texas-holdem-source-code.html">HUNL rules</a> · <a
+href="poker-gto-research.html">EV and exploitability</a></p>
+<nav class="prev" aria-label="Related documents"><a href="poker-gto-research.html">← Poker AI Benchmarking: Metrics, Opponents and Reproducible Claims</a><a href="poker-reinforcement-learning.html">Poker AI Reinforcement Learning: Counterfactual Values and Policy Training →</a></nav></article><footer>Deep Hold’em AI · HUNL offline research · <a href="https://github.com/deeptexas-ai/deep-holdem-ai">Source repository</a></footer></main></body></html>

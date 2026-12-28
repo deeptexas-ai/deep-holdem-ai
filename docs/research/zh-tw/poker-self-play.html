@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>撲克 AI 自我對弈：資料生成、回放與模型追蹤</title><meta name="description" content="建立可追溯的撲克自我對弈資料、模型檢查點與離線評估流程。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/zh-tw/poker-self-play.html"><link rel="alternate" hreflang="zh-CN" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-self-play.html"><link rel="alternate" hreflang="en" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-self-play.html"><link rel="alternate" hreflang="zh-Hant" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/zh-tw/poker-self-play.html"><link rel="alternate" hreflang="x-default" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-self-play.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Deep Hold’em AI"><meta property="og:title" content="撲克 AI 自我對弈：資料生成、回放與模型追蹤"><meta property="og:description" content="建立可追溯的撲克自我對弈資料、模型檢查點與離線評估流程。"><meta property="og:url" content="https://deeptexas-ai.github.io/deep-holdem-ai/research/zh-tw/poker-self-play.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="撲克 AI 自我對弈：資料生成、回放與模型追蹤"><meta name="twitter:description" content="建立可追溯的撲克自我對弈資料、模型檢查點與離線評估流程。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="index.html">Deep Hold’em AI</a><nav class="nav"><a href="index.html">研究文件</a><a href="https://github.com/deeptexas-ai/deep-holdem-ai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文件</a> / 撲克 AI 自我對弈：資料生成、回放與模型追蹤</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../poker-self-play.html">简体中文</a><a href="../en/poker-self-play.html">English</a><a href="poker-self-play.html" aria-current="page">繁體中文</a></nav><h1 id="撲克-ai-自我對弈資料回放與實驗追蹤">撲克 AI
+自我對弈：資料、回放與實驗追蹤</h1>
+<p>自我對弈會在可控模擬中產生經驗。要讓訓練結果可解讀，必須追蹤規則、資料生成策略、模型版本和回放設定。程序沒有報錯地結束，仍可能產生標籤錯誤或格式不相容的樣本。</p>
+<p>相關模組包括 <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/cfv">cfv/</a>、<a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/rela">rela/</a>
+和 <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/robot">robot/</a>。每次執行都要核對入口與設定，並保存來源
+commit、樣本生成參數、模型雜湊、隨機種子、回放規則和驗證集切分方式。</p>
+<p>高度相似的狀態可能同時出現在隨機切分後的訓練與驗證資料。適當時可按生成批次或實驗版本拆分，並交代原因。最終離線比較前，凍結待評估策略，固定對手和座位輪替方式。</p>
+<p><a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/blob/main/DEPLOYMENT-CHECKLIST.md">部署檢查表</a>說明安全的離線流程界線，但不能取代實驗追蹤。</p>
+<p>延伸閱讀：<a
+href="poker-reinforcement-learning.html">價值與策略模型</a> · <a
+href="poker-gto-research.html">評估概念</a></p>
+<nav class="prev" aria-label="Related documents"><a href="poker-reinforcement-learning.html">← 撲克 AI 強化學習：反事實價值與策略訓練</a><a href="rebel-poker-ai.html">遞迴撲克求解：公共狀態、信念與局部搜尋 →</a></nav></article><footer>Deep Hold’em AI · HUNL offline research · <a href="https://github.com/deeptexas-ai/deep-holdem-ai">Source repository</a></footer></main></body></html>

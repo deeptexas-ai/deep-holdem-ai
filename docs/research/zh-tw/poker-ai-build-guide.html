@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>撲克 AI 可重現性：建置、訓練與評估檢查清單</title><meta name="description" content="依專案重現清單記錄環境、模型產物、訓練設定及撲克基準結果。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/zh-tw/poker-ai-build-guide.html"><link rel="alternate" hreflang="zh-CN" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-ai-build-guide.html"><link rel="alternate" hreflang="en" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-ai-build-guide.html"><link rel="alternate" hreflang="zh-Hant" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/zh-tw/poker-ai-build-guide.html"><link rel="alternate" hreflang="x-default" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-ai-build-guide.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Deep Hold’em AI"><meta property="og:title" content="撲克 AI 可重現性：建置、訓練與評估檢查清單"><meta property="og:description" content="依專案重現清單記錄環境、模型產物、訓練設定及撲克基準結果。"><meta property="og:url" content="https://deeptexas-ai.github.io/deep-holdem-ai/research/zh-tw/poker-ai-build-guide.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="撲克 AI 可重現性：建置、訓練與評估檢查清單"><meta name="twitter:description" content="依專案重現清單記錄環境、模型產物、訓練設定及撲克基準結果。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="index.html">Deep Hold’em AI</a><nav class="nav"><a href="index.html">研究文件</a><a href="https://github.com/deeptexas-ai/deep-holdem-ai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文件</a> / 撲克 AI 可重現性：建置、訓練與評估檢查清單</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../poker-ai-build-guide.html">简体中文</a><a href="../en/poker-ai-build-guide.html">English</a><a href="poker-ai-build-guide.html" aria-current="page">繁體中文</a></nav><h1 id="deep-holdem-ai-建置與重現檢查清單">Deep Hold'em AI
+建置與重現檢查清單</h1>
+<p>Deep Hold'em AI 包含 Python 研究程式、C++
+元件、模型路徑和歷史腳本。公開 README
+建議先檢查環境與設定，再進行較大型的訓練。以下是審閱步驟，不代表特定
+commit 已能在所有作業系統成功建置。</p>
+<h2 id="記錄實際環境">記錄實際環境</h2>
+<p>複製倉庫後先記下
+commit，再修改檔案。確認目標模組需要的作業系統、Python、編譯器、CMake
+與框架版本。檢查 <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/conf">conf/</a>、<a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/cmake">cmake/</a>、<a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/tests">tests/</a>，以及
+main.py、run.py 和訓練腳本實際接受的參數。</p>
+<p>倉庫根目錄的 <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/blob/main/DEPLOYMENT-CHECKLIST.md">DEPLOYMENT-CHECKLIST.md</a>
+提醒先移除秘密資訊，將示範限制於離線用途，並核對
+CFR、equity、range、遊戲狀態與 replay
+流程。建議先在隔離環境執行小型測試；遇到匯入或原生模組錯誤時，先查環境，不要直接改掉斷言。</p>
+<h2 id="保留可重現資料">保留可重現資料</h2>
+<p>保存非機密設定、模型雜湊、日誌、隨機種子、硬體條件和來源
+commit。全新、續跑與中斷的任務應分開記錄。發布牌局結果時，說明指標和實驗條件；程序成功退出本身不是效能證據。</p>
+<p>引用、散布或商用前請閱讀 <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/blob/main/License.md">License.md</a>，並將其中商用授權聯絡說明與授權條款、實際交付內容一併確認。</p>
+<p>延伸閱讀：<a href="poker-ai-architecture.html">專案架構</a> · <a
+href="poker-gto-research.html">基準結果解讀</a></p>
+<nav class="prev" aria-label="Related documents"><a href="poker-ai-architecture.html">← MasterAI CFR 撲克 AI 架構：求解器、學習與服務模組</a><a href="poker-ai-source-code.html">CFR 撲克 AI 原始碼：專案導覽與審閱清單 →</a></nav></article><footer>Deep Hold’em AI · HUNL offline research · <a href="https://github.com/deeptexas-ai/deep-holdem-ai">Source repository</a></footer></main></body></html>

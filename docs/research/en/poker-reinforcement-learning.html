@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poker AI Reinforcement Learning: Counterfactual Values and Policy Training</title><meta name="description" content="Understand how value estimation, supervised strategies and self-play fit into Deep Hold’em AI’s poker research modules."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-reinforcement-learning.html"><link rel="alternate" hreflang="zh-CN" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/poker-reinforcement-learning.html"><link rel="alternate" hreflang="en" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-reinforcement-learning.html"><link rel="alternate" hreflang="zh-Hant" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/zh-tw/poker-reinforcement-learning.html"><link rel="alternate" hreflang="x-default" href="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-reinforcement-learning.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Deep Hold’em AI"><meta property="og:title" content="Poker AI Reinforcement Learning: Counterfactual Values and Policy Training"><meta property="og:description" content="Understand how value estimation, supervised strategies and self-play fit into Deep Hold’em AI’s poker research modules."><meta property="og:url" content="https://deeptexas-ai.github.io/deep-holdem-ai/research/en/poker-reinforcement-learning.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Poker AI Reinforcement Learning: Counterfactual Values and Policy Training"><meta name="twitter:description" content="Understand how value estimation, supervised strategies and self-play fit into Deep Hold’em AI’s poker research modules."><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="index.html">Deep Hold’em AI</a><nav class="nav"><a href="index.html">Research notes</a><a href="https://github.com/deeptexas-ai/deep-holdem-ai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">Research notes</a> / Poker AI Reinforcement Learning: Counterfactual Values and Policy Training</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../poker-reinforcement-learning.html">简体中文</a><a href="poker-reinforcement-learning.html" aria-current="page">English</a><a href="../zh-tw/poker-reinforcement-learning.html">繁體中文</a></nav><h1
+id="poker-ai-learning-counterfactual-values-and-policy-training">Poker
+AI Learning: Counterfactual Values and Policy Training</h1>
+<p>Poker AI projects often use one model to estimate values and another
+to approximate action probabilities. A value depends on the game state,
+player perspective and payoff scale; a policy describes a distribution
+over legal actions. Matching tensor shapes do not make the two outputs
+interchangeable.</p>
+<p>Deep Hold’em AI groups counterfactual-value work under <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/cfv">cfv/</a>,
+training infrastructure under <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/rela">rela/</a>,
+and supervised policy code under <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/tree/main/supervised_strategy">supervised_strategy/</a>.
+Inspect configuration and tests to confirm the target, normalization and
+data flow used by a particular run.</p>
+<p>Keep model-fitting metrics separate from game-level evaluation.
+Record how training and validation states were generated, the checkpoint
+hash, configuration and random seed. If a strategy learns solver labels,
+lower imitation loss means a closer fit to those labels; it does not
+alone establish lower exploitability.</p>
+<p>The repository’s <a
+href="https://github.com/deeptexas-ai/deep-holdem-ai/blob/main/DEPLOYMENT-CHECKLIST.md">deployment
+checklist</a> addresses offline workflow boundaries. Keep model
+artifacts, training settings and evaluation outputs in a separate
+experiment record.</p>
+<p>Related: <a href="poker-self-play.html">Self-play</a> · <a
+href="rebel-poker-ai.html">Recursive solving</a> · <a
+href="poker-gto-research.html">EV and exploitability</a></p>
+<nav class="prev" aria-label="Related documents"><a href="poker-monte-carlo.html">← Poker Monte Carlo Evaluation: Equity, Sampling and Runtime</a><a href="poker-self-play.html">Poker AI Self-Play: Data Generation, Replay and Model Tracking →</a></nav></article><footer>Deep Hold’em AI · HUNL offline research · <a href="https://github.com/deeptexas-ai/deep-holdem-ai">Source repository</a></footer></main></body></html>
